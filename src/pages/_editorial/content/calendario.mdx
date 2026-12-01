@@ -1,0 +1,14 @@
+---
+title: Calendario
+kicker: Calendario attività
+description: ''
+seo:
+  title: Calendario | ASD San Domenico Savio
+---
+
+import { getCalendarEvents } from '~/entities/event';
+import { EventList } from '~/widgets/event-list';
+
+export const events = await getCalendarEvents();
+
+{events.length > 0 ? <EventList events={events} /> : <p>Nessuna attività in programma nei prossimi mesi.</p>}

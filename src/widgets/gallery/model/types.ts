@@ -6,4 +6,6 @@ export interface GalleryPhoto {
   shape: PhotoShape;
   span: 1 | 2;
   height: 'sm' | 'lg';
+  caption?: string;
+  photo?: ImageMetadata;
 }

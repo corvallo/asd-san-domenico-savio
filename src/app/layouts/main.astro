@@ -10,6 +10,7 @@ import { getNavigation } from '~/entities/navigation';
 import { Logo } from '~/features/logo';
 import { HeaderRight } from '~/features/header-right';
 import { ThemeSwitcher } from '~/features/theme-switcher';
+import { Lightbox } from '~/features/lightbox';
 
 const items = await getNavigation('main');
 const club = await getClub();
@@ -54,5 +55,6 @@ const trialCta = { label: 'Prova gratuita', href: '/contatti' };
       <slot />
     </main>
     <Footer club={club} pages={items} />
+    <Lightbox />
   </body>
 </html>

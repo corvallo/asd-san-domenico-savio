@@ -11,19 +11,15 @@ const momentItemStyles = tv({
     photo: `
       h-[420px]
     `,
-    caption: `
-      bottom-7
-      left-7
-    `,
   },
 });
 
-export const MomentItem = ({ label, shape }: Moment) => {
+export const MomentItem = ({ label, caption, shape, photo }: Moment) => {
   const styles = momentItemStyles();
 
   return (
     <li className={styles.root()}>
-      <PhotoPlaceholder shape={shape} label={label} className={styles.photo()}></PhotoPlaceholder>
+      <PhotoPlaceholder shape={shape} label={caption ?? label} photo={photo} className={styles.photo()} />
     </li>
   );
 };

@@ -1,6 +1,6 @@
 import { Container } from '~/shared/ui';
 import { HeroActions, type HeroAction } from './hero-actions';
-import { HeroMedia } from './hero-media';
+import { HeroMedia, type HeroSlide } from './hero-media';
 import { heroStyles } from './hero.style';
 
 export type HeroProps = {
@@ -10,20 +10,10 @@ export type HeroProps = {
   lead: string;
   primaryAction: HeroAction;
   secondaryAction: HeroAction;
-  photoLabel: string;
-  photoCaption: string;
+  slides: HeroSlide[];
 };
 
-export const Hero = ({
-  kicker,
-  title,
-  titleAccent,
-  lead,
-  primaryAction,
-  secondaryAction,
-  photoLabel,
-  photoCaption,
-}: HeroProps) => {
+export const Hero = ({ kicker, title, titleAccent, lead, primaryAction, secondaryAction, slides }: HeroProps) => {
   const styles = heroStyles();
 
   return (
@@ -38,7 +28,7 @@ export const Hero = ({
         <p className={styles.lead()}>{lead}</p>
         <HeroActions primary={primaryAction} secondary={secondaryAction} />
       </div>
-      <HeroMedia label={photoLabel} caption={photoCaption} />
+      <HeroMedia slides={slides} />
     </Container>
   );
 };

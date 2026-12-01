@@ -5,4 +5,5 @@ export interface Moment {
   label: string;
   caption?: string;
   shape: PhotoShape;
+  photo?: ImageMetadata;
 }

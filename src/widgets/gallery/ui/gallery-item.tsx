@@ -23,12 +23,12 @@ const galleryItemStyles = tv({
   },
 });
 
-export const GalleryItem = ({ label, shape, span, height }: GalleryPhoto) => {
+export const GalleryItem = ({ label, caption, photo, shape, span, height }: GalleryPhoto) => {
   const styles = galleryItemStyles({ span, height });
 
   return (
     <li className={styles.root()}>
-      <PhotoPlaceholder shape={shape} label={label} className={styles.photo()} />
+      <PhotoPlaceholder shape={shape} label={caption ?? label} photo={photo} className={styles.photo()} />
     </li>
   );
 };

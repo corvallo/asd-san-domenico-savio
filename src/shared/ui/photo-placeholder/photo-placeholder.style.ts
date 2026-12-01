@@ -15,6 +15,7 @@ export const photoPlaceholderStyles = tv({
 
     bg-wood
     text-gold-foreground
+    shadow-[0_10px_30px_-12px_rgb(0_0_0/0.35)]
   `,
   variants: {
     shape: {

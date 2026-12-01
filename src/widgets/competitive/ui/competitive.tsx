@@ -53,7 +53,7 @@ export const Competitive = ({
   const styles = competitiveStyles();
 
   return (
-    <BandSection id="agonismo" aria-labelledby="competitive-title">
+    <BandSection dark="background" id="agonismo" aria-labelledby="competitive-title">
       <Container className={styles.grid()}>
         <div>
           <SectionHeading

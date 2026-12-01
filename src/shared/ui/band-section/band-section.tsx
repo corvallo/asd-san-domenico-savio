@@ -1,12 +1,9 @@
 import type { ComponentProps } from 'react';
-import { tv } from 'tailwind-variants';
+import { tv, type VariantProps } from 'tailwind-variants';
 
 const bandSectionStyles = tv({
   slots: {
-    /** `band-invert` swaps the band to white/navy in dark mode (see shadcn.css). */
-    root: `
-      band-invert
-    `,
+    root: ``,
     wave: `
       -mb-px
       block
@@ -24,11 +21,23 @@ const bandSectionStyles = tv({
       text-band-foreground
     `,
   },
+  variants: {
+    /** Look in dark mode: `invert` = white/navy band (see `.band-invert` in shadcn.css); `background` = page background. */
+    dark: {
+      invert: { root: 'band-invert' },
+      background: { wave: 'dark:fill-background', band: 'dark:bg-background' },
+    },
+  },
+  defaultVariants: {
+    dark: 'invert',
+  },
 });
 
-/** Section on the night-blue band with a wave rising into it; inverted in dark mode. */
-export const BandSection = ({ className, children, ...props }: ComponentProps<'section'>) => {
-  const styles = bandSectionStyles();
+type BandSectionProps = ComponentProps<'section'> & VariantProps<typeof bandSectionStyles>;
+
+/** Section on the night-blue band with a wave rising into it. */
+export const BandSection = ({ dark, className, children, ...props }: BandSectionProps) => {
+  const styles = bandSectionStyles({ dark });
 
   return (
     <section {...props} className={styles.root({ className })}>

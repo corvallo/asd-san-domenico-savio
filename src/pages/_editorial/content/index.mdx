@@ -21,6 +21,7 @@ import { Hero } from '~/widgets/hero';
 import { Moments } from '~/widgets/moments';
 import { Staff } from '~/widgets/staff';
 import { TrialCta } from '~/widgets/trial-cta';
+import garaPhoto from '~/shared/images/moments/gara-2026.jpg';
 
 export const club = await getClub();
 export const disciplines = await getDisciplines();
@@ -29,7 +30,7 @@ export const reels = await getReels();
 export const staffMembers = await getStaffMembers();
 
 export const moments = [
-  { id: 'm1', label: '[FOTO 1]', caption: '[Didascalia]', shape: 'petal' },
+  { id: 'm1', label: '[FOTO 1]', caption: 'Atleta in gara', shape: 'petal', photo: garaPhoto },
   { id: 'm2', label: '[FOTO 2]', caption: '[Didascalia]', shape: 'petal-reverse' },
   { id: 'm3', label: '[FOTO 3]', caption: '[Didascalia]', shape: 'arch-top' },
   { id: 'm4', label: '[FOTO 4]', caption: '[Didascalia]', shape: 'arch-bottom' },
@@ -38,13 +39,19 @@ export const moments = [
 ];
 
 <Hero
+  client:visible
   kicker={`Pattinaggio artistico · ${club.city}`}
   title='Eleganza'
   titleAccent='in movimento'
   lead='[Una frase sulla vostra società: dalla scuola di pattinaggio al settore agonistico, un percorso per ogni atleta.]'
   primaryAction={{ label: 'Inizia a pattinare', href: '#contatti' }}
   secondaryAction={{ label: 'Scopri i corsi', href: '#discipline' }}
-  photoLabel='[FOTO]'
+  slides={[
+    { label: '[FOTO 1]' },
+    { label: '[FOTO 2]' },
+    { label: '[FOTO 3]' },
+    { label: '[FOTO 4]' },
+  ]}
 />
 
 <Moments client:visible title='Momenti in pista' items={moments} />

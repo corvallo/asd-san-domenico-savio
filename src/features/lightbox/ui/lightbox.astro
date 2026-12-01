@@ -1,0 +1,90 @@
+---
+/**
+ * Site-wide photo lightbox. Any `[data-lightbox]` button containing an <img> opens it
+ * (see PhotoPlaceholder). The photo morphs into place with a same-document view transition,
+ * the same API used for page changes; without support (or with reduced motion) it opens instantly.
+ */
+---
+
+<dialog
+  id='lightbox'
+  aria-label='Foto ingrandita'
+  class='m-auto max-h-none max-w-none border-0 bg-transparent p-0 backdrop:bg-black/85'
+>
+  <img alt='' class='block max-h-[90vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl' />
+  <button
+    type='button'
+    data-lightbox-close
+    aria-label='Chiudi'
+    class='fixed top-4 right-4 grid size-11 cursor-pointer place-items-center rounded-full border-0 bg-white/15 text-2xl text-white hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-white'
+  >
+    ×
+  </button>
+</dialog>
+
+<style is:global>
+  ::view-transition-group(lightbox-photo) {
+    animation-duration: 380ms;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+</style>
+
+<script>
+  const NAME = 'lightbox-photo';
+  const dialog = document.querySelector<HTMLDialogElement>('#lightbox');
+  const big = dialog?.querySelector('img');
+  let trigger: HTMLElement | null = null;
+
+  const animate = (update: () => void) => {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || reduced) {
+      update();
+      return Promise.resolve();
+    }
+    return document.startViewTransition(update).finished;
+  };
+
+  const open = async (button: HTMLElement) => {
+    const source = button.querySelector('img');
+    if (!dialog || !big || !source) return;
+
+    trigger = button;
+    big.src = source.currentSrc || source.src;
+    big.alt = button.dataset.lightbox ?? '';
+    await big.decode().catch(() => {});
+
+    button.style.viewTransitionName = NAME;
+    await animate(() => {
+      button.style.viewTransitionName = '';
+      big.style.viewTransitionName = NAME;
+      dialog.showModal();
+    });
+  };
+
+  const close = async () => {
+    if (!dialog?.open || !big) return;
+    const button = trigger;
+
+    await animate(() => {
+      big.style.viewTransitionName = '';
+      if (button) button.style.viewTransitionName = NAME;
+      dialog.close();
+    });
+    if (button) {
+      button.style.viewTransitionName = '';
+      button.focus();
+    }
+  };
+
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLElement>('[data-lightbox]');
+    if (button) void open(button);
+  });
+
+  // Any click inside the dialog (photo, backdrop or ×) closes it.
+  dialog?.addEventListener('click', () => void close());
+  dialog?.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    void close();
+  });
+</script>
