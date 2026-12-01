@@ -5,7 +5,6 @@ import { Header } from '~/widgets/header';
 import { MainNavigation, MobileNavigation } from '~/features/main-navigation';
 import { Footer } from '~/widgets/footer';
 import { getClub } from '~/entities/club';
-import { Button } from '~/shared/ui';
 import { getNavigation } from '~/entities/navigation';
 import { Logo } from '~/features/logo';
 import { HeaderRight } from '~/features/header-right';
@@ -15,7 +14,6 @@ import { Lightbox } from '~/features/lightbox';
 const items = await getNavigation('main');
 const club = await getClub();
 const currentPath = Astro.url.pathname;
-const trialCta = { label: 'Prova gratuita', href: '/contatti' };
 ---
 
 <!doctype html>
@@ -47,7 +45,6 @@ const trialCta = { label: 'Prova gratuita', href: '/contatti' };
           items={items}
           currentPath={currentPath}
           title={club.name}
-          cta={trialCta}
         />
       </HeaderRight>
     </Header>

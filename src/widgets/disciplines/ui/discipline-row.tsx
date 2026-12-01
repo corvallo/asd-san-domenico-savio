@@ -19,7 +19,9 @@ const disciplineRowStyles = tv({
       hover:opacity-70
     `,
     number: `
-      w-24
+      w-4
+
+      md:w-24
 
       font-heading
       text-[56px]

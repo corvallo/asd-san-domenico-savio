@@ -5,7 +5,21 @@ export const mobileNavigationStyles = tv({
     trigger: `
       lg:hidden
     `,
+    header: `
+      justify-center
+    `,
+    close: `
+      absolute
+      top-3
+      right-3
+    `,
     title: `
+      flex
+      flex-col
+      items-start
+      gap-2
+      ps-4
+
       font-heading
       text-2xl
       font-bold
@@ -31,9 +45,6 @@ export const mobileNavigationStyles = tv({
       transition-colors
 
       hover:bg-accent
-    `,
-    cta: `
-      mt-5
     `,
   },
   variants: {

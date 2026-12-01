@@ -39,9 +39,12 @@ export const heroStyles = tv({
     `,
     actions: `
       flex
-      flex-wrap
+      flex-col
 
       gap-4
+
+      sm:flex-row
+      sm:flex-wrap
     `,
   },
 });

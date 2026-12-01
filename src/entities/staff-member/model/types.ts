@@ -10,8 +10,3 @@ export interface StaffMember {
   bio: string;
   photo: ImageMetadata;
 }
-
-export interface StaffRoleFilter {
-  value: StaffRole | 'tutti';
-  label: string;
-}

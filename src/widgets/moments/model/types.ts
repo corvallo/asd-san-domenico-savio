@@ -1,9 +1,6 @@
-import type { PhotoShape } from '~/shared/ui';
-
 export interface Moment {
   id: string;
+  /** Accessible name: describe the photo, or a bracketed placeholder until it exists. */
   label: string;
-  caption?: string;
-  shape: PhotoShape;
   photo?: ImageMetadata;
 }

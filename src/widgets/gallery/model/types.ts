@@ -1,11 +1,8 @@
-import type { PhotoShape } from '~/shared/ui';
-
 export interface GalleryPhoto {
   id: string;
+  /** Accessible name: describe the photo, or a bracketed placeholder until it exists. */
   label: string;
-  shape: PhotoShape;
   span: 1 | 2;
   height: 'sm' | 'lg';
-  caption?: string;
   photo?: ImageMetadata;
 }

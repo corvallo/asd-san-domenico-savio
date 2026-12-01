@@ -35,8 +35,16 @@ export const ThemeSwitcher = () => {
   const label = isDark ? 'Tema chiaro' : 'Tema scuro';
 
   return (
-    <Button variant='ghost' size='icon' title={label} aria-label={label} onClick={toggleTheme}>
-      {isDark ? <Sun /> : <Moon />}
+    <Button
+      variant='ghost'
+      size='icon'
+      title={label}
+      aria-label={label}
+      onClick={toggleTheme}
+      // Below lg it sits next to the 48px menu button: match its size.
+      className='max-lg:size-12'
+    >
+      {isDark ? <Sun className='size-6 lg:size-4' /> : <Moon className='size-6 lg:size-4' />}
     </Button>
   );
 };

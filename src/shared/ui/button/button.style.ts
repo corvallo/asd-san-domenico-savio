@@ -205,6 +205,11 @@ export const buttonVariants = tv({
       'icon-lg': `
         size-9
       `,
+      'icon-xl': `
+        size-12
+
+        [&_svg:not([class*='size-'])]:size-12
+      `,
     },
   },
   compoundVariants: [

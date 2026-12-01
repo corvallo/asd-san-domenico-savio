@@ -35,6 +35,9 @@
   const big = dialog?.querySelector('img');
   let trigger: HTMLElement | null = null;
 
+  /** Element that animates to/from the lightbox: the masking frame when there is one, so its shape is kept. */
+  const morphTarget = (button: HTMLElement) => button.closest<HTMLElement>('[data-photo-frame]') ?? button;
+
   const animate = (update: () => void) => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!document.startViewTransition || reduced) {
@@ -53,9 +56,10 @@
     big.alt = button.dataset.lightbox ?? '';
     await big.decode().catch(() => {});
 
-    button.style.viewTransitionName = NAME;
+    const target = morphTarget(button);
+    target.style.viewTransitionName = NAME;
     await animate(() => {
-      button.style.viewTransitionName = '';
+      target.style.viewTransitionName = '';
       big.style.viewTransitionName = NAME;
       dialog.showModal();
     });
@@ -64,16 +68,15 @@
   const close = async () => {
     if (!dialog?.open || !big) return;
     const button = trigger;
+    const target = button ? morphTarget(button) : null;
 
     await animate(() => {
       big.style.viewTransitionName = '';
-      if (button) button.style.viewTransitionName = NAME;
+      if (target) target.style.viewTransitionName = NAME;
       dialog.close();
     });
-    if (button) {
-      button.style.viewTransitionName = '';
-      button.focus();
-    }
+    if (target) target.style.viewTransitionName = '';
+    button?.focus();
   };
 
   document.addEventListener('click', (event) => {

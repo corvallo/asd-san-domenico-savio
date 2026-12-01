@@ -19,6 +19,10 @@ export const photoPlaceholderStyles = tv({
   `,
   variants: {
     shape: {
+      /** No shape of its own: the parent (e.g. PhotoFrame) masks it. */
+      none: `
+        shadow-none
+      `,
       blob: `
         shape-blob
       `,

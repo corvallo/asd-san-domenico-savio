@@ -1,24 +1,24 @@
 # Graph Report - asd-san-domenico-savio  (2026-12-01)
 
 ## Corpus Check
-- 319 files · ~66,732 words
+- 320 files · ~67,001 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .css 3, (none) 2, .ico 1)
 
 ## Summary
-- 1016 nodes · 2123 edges · 65 communities (52 shown, 13 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 6 edges (avg confidence: 0.85)
+- 1018 nodes · 2128 edges · 59 communities (45 shown, 14 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `09de8e17`
+- Built from commit: `b0e7b533`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - hero-media.tsx
 - Container
-- separator.tsx
+- reels.tsx
 - carousel-context.tsx
 - @base-ui/react
 - Button
@@ -26,7 +26,7 @@
 - sheet/index.ts
 - field.types.ts
 - react
-- tailwind-variants
+- checkbox.tsx
 - content.config.ts
 - avatar/index.ts
 - events.tsx
@@ -36,7 +36,7 @@
 - aliases
 - Next.js
 - .oxfmtrc.json
-- Sito società di pattinaggio artistico
+- PhotoPlaceholder
 - Feature-Sliced Design (FSD) v2.1
 - astro.config.mjs
 - .oxlintrc.json
@@ -57,28 +57,22 @@
 - Cross-Import Resolution Patterns
 - Authentication
 - State management: TanStack Query (React Query)
-- reels.tsx
-- ui/index.ts
+- label.tsx
+- node-ical
 - How to keep entities clean
 - Asset Handling
-- PhotoPlaceholder
-- SectionHeading
-- portrait.tsx
+- tailwind-variants
 - Skill evaluation cases
 - Growth Walkthrough
-- gallery.tsx
-- staff.tsx
 - lightbox.astro
-- badge.tsx
-- banner.tsx
-- usePrefersReducedMotion
+- package.json
 
 ## God Nodes (most connected - your core abstractions)
 1. `tailwind-variants` - 69 edges
 2. `@base-ui/react` - 55 edges
-3. `react` - 39 edges
-4. `Container()` - 29 edges
-5. `Button()` - 25 edges
+3. `react` - 41 edges
+4. `Container()` - 27 edges
+5. `Button()` - 23 edges
 6. `fieldStyles` - 19 edges
 7. `PhotoPlaceholder()` - 19 edges
 8. `selectStyles` - 19 edges
@@ -86,89 +80,89 @@
 10. `cardStyles` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `Da fare / non definito` --references--> `PhotoFrame()`  [INFERRED]
+  design-reference/CLAUDE.md → src/shared/ui/photo-frame/photo-frame.tsx
 - `Carousel()` --calls--> `usePrefersReducedMotion()`  [EXTRACTED]
   src/features/carousel/ui/carousel.tsx → src/shared/hooks/use-prefers-reduce-motion.tsx
 - `ContactRequestForm()` --calls--> `Button()`  [EXTRACTED]
   src/features/contact-request/ui/contact-request-form.tsx → src/shared/ui/button/button.tsx
-- `MobileNavigation()` --calls--> `isActivePath()`  [EXTRACTED]
-  src/features/main-navigation/ui/mobile-navigation.tsx → src/features/main-navigation/lib/is-active-path.ts
-- `MobileNavigation()` --calls--> `Button()`  [EXTRACTED]
-  src/features/main-navigation/ui/mobile-navigation.tsx → src/shared/ui/button/button.tsx
-- `Portrait()` --calls--> `PhotoPlaceholder()`  [EXTRACTED]
-  src/features/portrait/ui/portrait.tsx → src/shared/ui/photo-placeholder/photo-placeholder.tsx
+- `MobileNavigation()` --calls--> `BrandMark()`  [EXTRACTED]
+  src/features/main-navigation/ui/mobile-navigation.tsx → src/features/logo/ui/brand-mark.tsx
+- `MainNavigation()` --calls--> `isActivePath()`  [EXTRACTED]
+  src/features/main-navigation/ui/main-navigation.tsx → src/features/main-navigation/lib/is-active-path.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (65 total, 13 thin omitted)
+## Communities (59 total, 14 thin omitted)
 
 ### Community 0 - "hero-media.tsx"
-Cohesion: 0.18
-Nodes (16): useSlideshow(), HeroAction, HeroActions(), HeroActionsProps, HeroDots(), HeroDotsProps, heroDotsStyles, Hero() (+8 more)
+Cohesion: 0.14
+Nodes (20): getServerSnapshot(), getSnapshot(), subscribe(), usePrefersReducedMotion(), useSlideshow(), HeroAction, HeroActions(), HeroActionsProps (+12 more)
 
 ### Community 1 - "Container"
 Cohesion: 0.05
-Nodes (30): trialCta, getNavigation(), NavigationItem, BrandMark(), BrandMarkProps, Logo(), PageContent(), PageContentProps (+22 more)
+Nodes (30): getClub(), Club, SocialLink, BrandMark(), BrandMarkProps, Logo(), PageContent(), PageContentProps (+22 more)
 
-### Community 2 - "separator.tsx"
-Cohesion: 0.57
-Nodes (3): Separator(), separatorStyles, SeparatorProps
+### Community 2 - "reels.tsx"
+Cohesion: 0.16
+Nodes (15): getReels(), Reel, ReelCard(), reelCardStyles, ReelPlayBadge(), reelPlayBadgeStyles, ReelTrack(), ReelTrackProps (+7 more)
 
 ### Community 3 - "carousel-context.tsx"
 Cohesion: 0.10
 Nodes (29): embla-carousel, useBasicCarousel(), useCarousel(), useCarouselActions(), useOGLCarousel(), fragment, vertex, CarouselContext (+21 more)
 
 ### Community 4 - "@base-ui/react"
-Cohesion: 0.13
-Nodes (28): @base-ui/react, lucide-react, Checkbox(), CheckboxIndicator(), checkboxStyles, CheckboxIndicatorProps, CheckboxProps, SelectContent() (+20 more)
+Cohesion: 0.16
+Nodes (22): lucide-react, SelectContent(), SelectGroup(), SelectItem(), SelectLabel(), SelectScrollDownButton(), SelectScrollUpButton(), Select() (+14 more)
 
 ### Community 5 - "Button"
 Cohesion: 0.10
 Nodes (31): applyTheme(), getServerSnapshot(), getSnapshot(), subscribe(), ThemeSwitcher(), toggleTheme(), Button(), buttonVariants (+23 more)
 
 ### Community 6 - "navigation-menu/index.ts"
-Cohesion: 0.15
-Nodes (25): isActivePath(), normalize(), MainNavigation(), MainNavigationProps, navigationLinkStyle, navigationListStyle, navigationStyle, NavigationMenuContent() (+17 more)
+Cohesion: 0.14
+Nodes (27): @base-ui/react, MainNavigation(), MainNavigationProps, navigationLinkStyle, navigationListStyle, navigationStyle, NavigationMenuContent(), NavigationMenuIndicator() (+19 more)
 
 ### Community 7 - "sheet/index.ts"
-Cohesion: 0.15
-Nodes (24): MobileNavigation(), MobileNavigationProps, mobileNavigationStyles, SheetClose(), SheetContent(), SheetDescription(), SheetFooter(), SheetHeader() (+16 more)
+Cohesion: 0.12
+Nodes (30): isActivePath(), normalize(), groupStyles, MenuToggleIcon(), MenuToggle(), MenuToggleProps, MobileNavigation(), MobileNavigationProps (+22 more)
 
 ### Community 8 - "field.types.ts"
 Cohesion: 0.16
 Nodes (22): FieldContent(), FieldDescription(), FieldError(), Field(), FieldGroup(), FieldLabel(), FieldLegend(), FieldSeparator() (+14 more)
 
 ### Community 9 - "react"
-Cohesion: 0.17
-Nodes (12): react, CardAction(), Card(), CardContent(), CardDescription(), CardFooter(), CardHeader(), cardStyles (+4 more)
+Cohesion: 0.15
+Nodes (15): react, CardAction(), Card(), CardContent(), CardDescription(), CardFooter(), CardHeader(), cardStyles (+7 more)
 
-### Community 10 - "tailwind-variants"
-Cohesion: 0.20
-Nodes (12): tailwind-variants, PhotoCaption(), PhotoCaptionProps, photoCaptionStyles, PhotoPlaceholderProps, photoPlaceholderStyles, ReelCard(), reelCardStyles (+4 more)
+### Community 10 - "checkbox.tsx"
+Cohesion: 0.56
+Nodes (5): Checkbox(), CheckboxIndicator(), checkboxStyles, CheckboxIndicatorProps, CheckboxProps
 
 ### Community 11 - "content.config.ts"
-Cohesion: 0.06
-Nodes (33): astro@^7.4.5, astro, collections, getClub(), clubCollection, Club, SocialLink, getCourses() (+25 more)
+Cohesion: 0.08
+Nodes (23): astro@^7.4.5, astro, collections, clubCollection, getCourses(), courseCollection, Course, disciplineCollection (+15 more)
 
 ### Community 12 - "avatar/index.ts"
 Cohesion: 0.31
 Nodes (13): Avatar(), AvatarBadge(), AvatarFallback(), AvatarGroup(), AvatarGroupCount(), AvatarImage(), avatarStyles, AvatarBadgeProps (+5 more)
 
 ### Community 13 - "events.tsx"
-Cohesion: 0.12
-Nodes (19): node-ical@^0.27.6, node-ical, CALENDAR_ICS_URLS, dateFormat, getCalendarEvents(), Occurrence, text(), timeFormat (+11 more)
+Cohesion: 0.13
+Nodes (17): CALENDAR_ICS_URLS, dateFormat, getCalendarEvents(), Occurrence, text(), timeFormat, getEvents(), ClubEvent (+9 more)
 
 ### Community 14 - "contact.tsx"
 Cohesion: 0.18
 Nodes (11): ContactRequestForm(), fields, contactRequestFormStyles, Input(), inputStyles, InputProps, Contact(), contactStyles (+3 more)
 
 ### Community 15 - "package.json"
-Cohesion: 0.14
-Nodes (18): devDependencies, @astrojs/compiler-rs@^0.5.2, oxfmt@^0.76.0, oxlint@^1.91.0, tailwindcss@^4.3.5, tw-animate-css@^1.4.0, @types/node@^26.6.6, engines (+10 more)
+Cohesion: 0.15
+Nodes (13): devDependencies, @astrojs/compiler-rs@^0.5.2, oxfmt@^0.76.0, oxlint@^1.91.0, tailwindcss@^4.3.5, tw-animate-css@^1.4.0, @types/node@^26.6.6, @astrojs/compiler-rs (+5 more)
 
 ### Community 16 - "dependencies"
 Cohesion: 0.12
-Nodes (16): dependencies, @base-ui/react@^1.9.0, embla-carousel@^8.6.0, lucide-react@^1.73.0, ogl@^1.0.11, react@^19.3.1, react-dom@^19.3.1, tailwind-variants@^4.0.2 (+8 more)
+Nodes (16): dependencies, @base-ui/react@^1.9.0, embla-carousel@^8.6.0, embla-carousel-fade@^8.6.0, embla-carousel-react@^8.6.0, lucide-react@^1.73.0, react@^19.3.1, tailwind-variants@^4.0.2 (+8 more)
 
 ### Community 17 - "aliases"
 Cohesion: 0.13
@@ -182,9 +176,9 @@ Nodes (29): App Router, Astro, Database access, Directory structure, Directory s
 Cohesion: 0.18
 Nodes (10): astro, ignorePatterns, jsxSingleQuote, printWidth, $schema, semi, singleQuote, sortImports (+2 more)
 
-### Community 20 - "Sito società di pattinaggio artistico"
-Cohesion: 0.20
-Nodes (9): Contenuto della cartella, Cosa NON fare, Da fare / non definito, Decisioni di design prese, Ordine di lavoro suggerito, Regole di sviluppo, Sito società di pattinaggio artistico, Stack e metodologia (+1 more)
+### Community 20 - "PhotoPlaceholder"
+Cohesion: 0.08
+Nodes (29): Contenuto della cartella, Cosa NON fare, Da fare / non definito, Decisioni di design prese, Ordine di lavoro suggerito, Regole di sviluppo, Sito società di pattinaggio artistico, Stack e metodologia (+21 more)
 
 ### Community 21 - "Feature-Sliced Design (FSD) v2.1"
 Cohesion: 0.07
@@ -250,13 +244,9 @@ Nodes (18): API request handling, Auth data: `shared/auth/` or `shared/api/`, Au
 Cohesion: 0.12
 Nodes (16): Business-entity slice in entities, Code generation, Custom API client, Infinite scroll, Query factory pattern, QueryProvider in the app layer, Reading mutation state with useMutationState, Registering slices in app (+8 more)
 
-### Community 49 - "reels.tsx"
-Cohesion: 0.23
-Nodes (9): getReels(), Reel, ReelTrack(), ReelTrackProps, ReelsHeader(), ReelsHeaderProps, Reels(), ReelsProps (+1 more)
-
-### Community 50 - "ui/index.ts"
-Cohesion: 0.26
-Nodes (9): Carousel(), CarouselProps, carouselStyles, Moment, MomentItem(), momentItemStyles, Moments(), MomentsProps (+1 more)
+### Community 49 - "label.tsx"
+Cohesion: 0.57
+Nodes (3): Label(), labelStyles, LabelProps
 
 ### Community 51 - "How to keep entities clean"
 Cohesion: 0.15
@@ -266,17 +256,9 @@ Nodes (12): 0. Consider having no entities layer, 1. Avoid preemptive slicing, 2
 Cohesion: 0.18
 Nodes (10): Anti-patterns, Asset Handling, Decision tree, Global assets, Non-UI assets, Public folder, See also, Shared assets (+2 more)
 
-### Community 53 - "PhotoPlaceholder"
-Cohesion: 0.29
-Nodes (7): BandSection(), BandSectionProps, bandSectionStyles, PhotoPlaceholder(), Competitive(), CompetitiveProps, competitiveStyles
-
-### Community 54 - "SectionHeading"
-Cohesion: 0.31
-Nodes (6): SectionHeading(), SectionHeadingProps, sectionHeadingStyles, TrialCta(), TrialCtaProps, trialCtaStyles
-
-### Community 55 - "portrait.tsx"
-Cohesion: 0.36
-Nodes (5): Portrait(), PortraitProps, portraitStyles, StaffList(), staffListStyles
+### Community 54 - "tailwind-variants"
+Cohesion: 0.07
+Nodes (31): tailwind-variants, getDisciplines(), Discipline, Banner(), BannerProps, bannerStyle, Portrait(), PortraitProps (+23 more)
 
 ### Community 56 - "Skill evaluation cases"
 Cohesion: 0.29
@@ -286,49 +268,33 @@ Nodes (6): Adding a case, By hand, Running the cases, Skill evaluation cases, Wh
 Cohesion: 0.29
 Nodes (6): Growth Walkthrough, Snapshot 0: two pages, three layers, Snapshot 1: a third page reuses product data, no layer appears, Snapshot 2: a rule diverges, `entities/product` appears, Snapshot 3: an action is reused, `features/add-to-cart` appears, What the walkthrough shows
 
-### Community 58 - "gallery.tsx"
-Cohesion: 0.44
-Nodes (6): PhotoShape, GalleryPhoto, Gallery(), galleryStyles, GalleryItem(), galleryItemStyles
-
-### Community 59 - "staff.tsx"
-Cohesion: 0.31
-Nodes (6): StaffFilter(), StaffFilterProps, staffFilterStyles, Staff(), StaffProps, staffStyle
-
 ### Community 60 - "lightbox.astro"
-Cohesion: 0.38
-Nodes (5): animate(), big, close(), dialog, open()
+Cohesion: 0.39
+Nodes (6): animate(), big, close(), dialog, morphTarget(), open()
 
-### Community 62 - "badge.tsx"
-Cohesion: 0.67
-Nodes (3): Badge(), badgeVariants, BadgeProps
-
-### Community 63 - "banner.tsx"
-Cohesion: 0.47
-Nodes (3): Banner(), BannerProps, bannerStyle
-
-### Community 66 - "usePrefersReducedMotion"
-Cohesion: 0.23
-Nodes (10): embla-carousel-autoplay@^8.6.0, embla-carousel-fade@^8.6.0, embla-carousel-react@^8.6.0, embla-carousel-autoplay, embla-carousel-fade, embla-carousel-react, getServerSnapshot(), getSnapshot() (+2 more)
+### Community 66 - "package.json"
+Cohesion: 0.17
+Nodes (11): embla-carousel-autoplay@^8.6.0, ogl@^1.0.11, react-dom@^19.3.1, engines, node, name, type, version (+3 more)
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `astro/tsconfigs/strict`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 314 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 311 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `tailwind-variants` connect `tailwind-variants` to `hero-media.tsx`, `Container`, `separator.tsx`, `carousel-context.tsx`, `@base-ui/react`, `Button`, `navigation-menu/index.ts`, `sheet/index.ts`, `field.types.ts`, `react`, `content.config.ts`, `avatar/index.ts`, `events.tsx`, `contact.tsx`, `package.json`, `dependencies`, `textarea.tsx`, `reels.tsx`, `ui/index.ts`, `PhotoPlaceholder`, `SectionHeading`, `portrait.tsx`, `gallery.tsx`, `staff.tsx`, `badge.tsx`, `banner.tsx`?**
-  _High betweenness centrality (0.155) - this node is a cross-community bridge._
+- **Why does `tailwind-variants` connect `tailwind-variants` to `hero-media.tsx`, `Container`, `reels.tsx`, `carousel-context.tsx`, `@base-ui/react`, `Button`, `navigation-menu/index.ts`, `sheet/index.ts`, `field.types.ts`, `react`, `checkbox.tsx`, `content.config.ts`, `avatar/index.ts`, `events.tsx`, `contact.tsx`, `dependencies`, `PhotoPlaceholder`, `textarea.tsx`, `label.tsx`, `package.json`?**
+  _High betweenness centrality (0.154) - this node is a cross-community bridge._
 - **What connects `astro/tsconfigs/strict` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `hero-media.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.13793103448275862 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `react` to `hero-media.tsx`, `Container`, `package.json`, `carousel-context.tsx`, `@base-ui/react`, `Button`, `navigation-menu/index.ts`, `sheet/index.ts`, `field.types.ts`, `textarea.tsx`, `reels.tsx`, `avatar/index.ts`, `contact.tsx`, `dependencies`, `label.tsx`, `PhotoPlaceholder`, `tailwind-variants`?**
+  _High betweenness centrality (0.101) - this node is a cross-community bridge._
 - **Should `Container` be split into smaller, more focused modules?**
-  _Cohesion score 0.05179982440737489 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `react` to `textarea.tsx`, `Container`, `usePrefersReducedMotion`, `carousel-context.tsx`, `@base-ui/react`, `Button`, `navigation-menu/index.ts`, `sheet/index.ts`, `field.types.ts`, `tailwind-variants`, `avatar/index.ts`, `contact.tsx`, `package.json`, `dependencies`, `reels.tsx`, `ui/index.ts`, `PhotoPlaceholder`, `SectionHeading`?**
-  _High betweenness centrality (0.092) - this node is a cross-community bridge._
+  _Cohesion score 0.052917232021709636 - nodes in this community are weakly interconnected._
+- **Why does `@base-ui/react` connect `navigation-menu/index.ts` to `package.json`, `@base-ui/react`, `Button`, `sheet/index.ts`, `checkbox.tsx`, `avatar/index.ts`, `contact.tsx`, `dependencies`, `tailwind-variants`?**
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
 - **Should `carousel-context.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.10460992907801418 - nodes in this community are weakly interconnected._
-- **Why does `@base-ui/react` connect `@base-ui/react` to `separator.tsx`, `Button`, `navigation-menu/index.ts`, `sheet/index.ts`, `avatar/index.ts`, `contact.tsx`, `package.json`, `dependencies`, `badge.tsx`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
-- **Should `@base-ui/react` be split into smaller, more focused modules?**
-  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._

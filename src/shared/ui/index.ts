@@ -8,6 +8,7 @@ export * from './field';
 export * from './input';
 export * from './navigation-menu';
 export * from './photo-placeholder';
+export * from './photo-frame';
 export * from './section-heading';
 export * from './select';
 export * from './sheet';

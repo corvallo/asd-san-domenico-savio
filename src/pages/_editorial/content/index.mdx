@@ -12,31 +12,20 @@ import { getClub } from '~/entities/club';
 import { getDisciplines } from '~/entities/discipline';
 import { getEvents } from '~/entities/event';
 import { getReels } from '~/entities/reel';
-import { getStaffMembers, staffRoleFilters } from '~/entities/staff-member';
+import { getStaffMembers } from '~/entities/staff-member';
 import { Competitive } from '~/widgets/competitive';
 import { Disciplines } from '~/widgets/disciplines';
 import { Events } from '~/widgets/events';
 import { Reels } from '~/widgets/reels';
 import { Hero } from '~/widgets/hero';
-import { Moments } from '~/widgets/moments';
+import { Moments, moments } from '~/widgets/moments';
 import { Staff } from '~/widgets/staff';
-import { TrialCta } from '~/widgets/trial-cta';
-import garaPhoto from '~/shared/images/moments/gara-2026.jpg';
 
 export const club = await getClub();
 export const disciplines = await getDisciplines();
 export const events = await getEvents();
 export const reels = await getReels();
 export const staffMembers = await getStaffMembers();
-
-export const moments = [
-  { id: 'm1', label: '[FOTO 1]', caption: 'Atleta in gara', shape: 'petal', photo: garaPhoto },
-  { id: 'm2', label: '[FOTO 2]', caption: '[Didascalia]', shape: 'petal-reverse' },
-  { id: 'm3', label: '[FOTO 3]', caption: '[Didascalia]', shape: 'arch-top' },
-  { id: 'm4', label: '[FOTO 4]', caption: '[Didascalia]', shape: 'arch-bottom' },
-  { id: 'm5', label: '[FOTO 5]', caption: '[Didascalia]', shape: 'leaf-top' },
-  { id: 'm6', label: '[FOTO 6]', caption: '[Didascalia]', shape: 'leaf-bottom' },
-];
 
 <Hero
   client:visible
@@ -68,7 +57,6 @@ export const moments = [
 
 <Staff
   title='Lo staff tecnico'
-  filters={staffRoleFilters}
   members={staffMembers}
   showAll={{ label: 'Mostra tutto lo staff', href: '/staff' }}
 />

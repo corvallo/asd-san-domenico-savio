@@ -8,10 +8,13 @@ const eventItemStyles = tv({
       flex-wrap
       items-center
 
-      gap-7
-      py-4
-      pr-10
-      pl-4
+      gap-x-7
+      gap-y-4
+      p-6
+
+      md:py-4
+      md:pr-10
+      md:pl-4
 
       bg-card
 

@@ -1,5 +1,5 @@
 import { tv } from 'tailwind-variants';
-import { PhotoPlaceholder } from '~/shared/ui';
+import { PhotoFrame, PhotoPlaceholder } from '~/shared/ui';
 import type { GalleryPhoto } from '../model/types';
 
 const galleryItemStyles = tv({
@@ -7,7 +7,7 @@ const galleryItemStyles = tv({
     root: `
       list-none
     `,
-    photo: `
+    frame: `
       h-[300px]
     `,
   },
@@ -18,17 +18,19 @@ const galleryItemStyles = tv({
     },
     height: {
       sm: {},
-      lg: { photo: 'md:h-[380px]' },
+      lg: { frame: 'md:h-[380px]' },
     },
   },
 });
 
-export const GalleryItem = ({ label, caption, photo, shape, span, height }: GalleryPhoto) => {
+export const GalleryItem = ({ label, photo, span, height }: GalleryPhoto) => {
   const styles = galleryItemStyles({ span, height });
 
   return (
     <li className={styles.root()}>
-      <PhotoPlaceholder shape={shape} label={caption ?? label} photo={photo} className={styles.photo()} />
+      <PhotoFrame className={styles.frame()}>
+        <PhotoPlaceholder shape='none' label={label} photo={photo} className='h-full' />
+      </PhotoFrame>
     </li>
   );
 };
