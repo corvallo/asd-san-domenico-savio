@@ -2142,15 +2142,15 @@
     "semantic_hash": ""
   },
   "src/widgets/gallery/model/photos.ts": {
-    "mtime": 1796147988.473389,
-    "seen": 1796148142.496114,
-    "ast_hash": "3eccd8a1adc2b2c626bb1c04e50337e2",
+    "mtime": 1796233547.1667001,
+    "seen": 1796233571.78981,
+    "ast_hash": "e126ebe98b5b2c87834226905ad07734",
     "semantic_hash": ""
   },
   "src/widgets/moments/model/moments.ts": {
-    "mtime": 1796148004.1446342,
-    "seen": 1796148142.4961321,
-    "ast_hash": "2bc7b2b3799c21cb3a3198d6ed6565c6",
+    "mtime": 1796233547.1857545,
+    "seen": 1796233571.789829,
+    "ast_hash": "7dd72093b0b5f1aade315930018b0d6c",
     "semantic_hash": ""
   },
   "src/widgets/activity-calendar/index.ts": {
@@ -2163,6 +2163,120 @@
     "mtime": 1796208407.9730186,
     "seen": 1796208419.615846,
     "ast_hash": "77752c6b51be814d5f204d636b3369bc",
+    "semantic_hash": ""
+  },
+  "images/469199074_18204479896289876_1103321623045214673_n.jpg": {
+    "mtime": 1796233479.9859962,
+    "seen": 1796233571.7899048,
+    "ast_hash": "640fed584a950ace366bb800b79d9684",
+    "semantic_hash": ""
+  },
+  "images/485585673_18215660698289876_1192326624101375391_n.jpg": {
+    "mtime": 1796233281.6727998,
+    "seen": 1796233571.789906,
+    "ast_hash": "0c72fb8a0507554ddcc961bf1ea7b28a",
+    "semantic_hash": ""
+  },
+  "images/491441407_18219786529289876_2475251188695069867_n.jpg": {
+    "mtime": 1796233267.519717,
+    "seen": 1796233571.789907,
+    "ast_hash": "8e219934e54e0142ef06fd033eb150a8",
+    "semantic_hash": ""
+  },
+  "images/491449640_18219786598289876_6445442366808095000_n.jpg": {
+    "mtime": 1796233275.301961,
+    "seen": 1796233571.789908,
+    "ast_hash": "32f8d0268c307d63d7f6b0f9356d8ec9",
+    "semantic_hash": ""
+  },
+  "images/513963584_18225582061289876_998737477911513741_n.jpg": {
+    "mtime": 1796233252.7797225,
+    "seen": 1796233571.789909,
+    "ast_hash": "25b724d370bc8f8c89b9d238620e66e4",
+    "semantic_hash": ""
+  },
+  "images/543830401_18232357948289876_889118790135525710_n.jpg": {
+    "mtime": 1796233231.389169,
+    "seen": 1796233571.78991,
+    "ast_hash": "bc269f7edd650fb3a7a42a701b782e71",
+    "semantic_hash": ""
+  },
+  "images/698324796_18262273912289876_2563965743622584244_n.jpg": {
+    "mtime": 1796233108.9298048,
+    "seen": 1796233571.789911,
+    "ast_hash": "c98dc93dd699fb9c50b5715af84efc6f",
+    "semantic_hash": ""
+  },
+  "images/700723178_18262277155289876_1453804333287371223_n.jpg": {
+    "mtime": 1796233098.3062315,
+    "seen": 1796233571.789912,
+    "ast_hash": "d676b1436053c9fe352aa6682a99d062",
+    "semantic_hash": ""
+  },
+  "images/731726900_18266993923289876_4739630759207383209_n.jpg": {
+    "mtime": 1796233163.5952544,
+    "seen": 1796233571.7899132,
+    "ast_hash": "6a975088047f92b4b6d24f510659b825",
+    "semantic_hash": ""
+  },
+  "images/801580876_18275999560289876_1724442539234659990_n.jpg": {
+    "mtime": 1796233059.8084292,
+    "seen": 1796233571.7899141,
+    "ast_hash": "01c869399712911a3389709ade73b003",
+    "semantic_hash": ""
+  },
+  "src/shared/images/gallery/atleta-artistic-cup.jpg": {
+    "mtime": 1796233547.0966237,
+    "seen": 1796233571.789922,
+    "ast_hash": "c98dc93dd699fb9c50b5715af84efc6f",
+    "semantic_hash": ""
+  },
+  "src/shared/images/gallery/atleta-europeo.jpg": {
+    "mtime": 1796233547.1319985,
+    "seen": 1796233571.7899232,
+    "ast_hash": "01c869399712911a3389709ade73b003",
+    "semantic_hash": ""
+  },
+  "src/shared/images/gallery/atleta-oro-nero.jpg": {
+    "mtime": 1796233547.10754,
+    "seen": 1796233571.7899241,
+    "ast_hash": "d676b1436053c9fe352aa6682a99d062",
+    "semantic_hash": ""
+  },
+  "src/shared/images/gallery/atleta-rosso.jpg": {
+    "mtime": 1796233547.1178057,
+    "seen": 1796233571.789925,
+    "ast_hash": "6a975088047f92b4b6d24f510659b825",
+    "semantic_hash": ""
+  },
+  "src/shared/images/gallery/atleta-tricolore.jpg": {
+    "mtime": 1796233547.0695133,
+    "seen": 1796233571.7899258,
+    "ast_hash": "25b724d370bc8f8c89b9d238620e66e4",
+    "semantic_hash": ""
+  },
+  "src/shared/images/gallery/atlete-medaglie.jpg": {
+    "mtime": 1796233547.0858636,
+    "seen": 1796233571.789927,
+    "ast_hash": "bc269f7edd650fb3a7a42a701b782e71",
+    "semantic_hash": ""
+  },
+  "src/shared/images/gallery/salto-spaccata.jpg": {
+    "mtime": 1796233547.0294142,
+    "seen": 1796233571.789927,
+    "ast_hash": "0c72fb8a0507554ddcc961bf1ea7b28a",
+    "semantic_hash": ""
+  },
+  "src/shared/images/gallery/squadra-coppe-selfie.jpg": {
+    "mtime": 1796233547.0558584,
+    "seen": 1796233571.789929,
+    "ast_hash": "32f8d0268c307d63d7f6b0f9356d8ec9",
+    "semantic_hash": ""
+  },
+  "src/shared/images/gallery/squadra-premiazione.jpg": {
+    "mtime": 1796233547.042731,
+    "seen": 1796233571.789929,
+    "ast_hash": "8e219934e54e0142ef06fd033eb150a8",
     "semantic_hash": ""
   }
 }
