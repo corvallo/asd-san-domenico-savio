@@ -6,9 +6,12 @@ seo:
   title: Calendario | ASD San Domenico Savio
 ---
 
-import { getCalendarEvents } from '~/entities/event';
-import { EventList } from '~/widgets/event-list';
+import { CALENDAR_CATEGORIES, getCalendarEvents } from '~/entities/event';
+import { ActivityCalendar } from '~/widgets/activity-calendar';
 
-export const events = await getCalendarEvents();
+export const events = await getCalendarEvents({ pastDays: 60, days: 365 });
+export const categories = CALENDAR_CATEGORIES.map(({ id, label, color }) => ({ id, label, color }));
 
-{events.length > 0 ? <EventList events={events} /> : <p>Nessuna attività in programma nei prossimi mesi.</p>}
+{/* client:load: month navigation and category filters need interactivity. */}
+
+<ActivityCalendar client:load categories={categories} events={events} />
